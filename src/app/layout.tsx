@@ -4,9 +4,8 @@ import {
   Fraunces,
   JetBrains_Mono,
   Readex_Pro,
-  Noto_Sans_SC,
-  Noto_Sans_Devanagari,
 } from "next/font/google";
+import localFont from "next/font/local";
 import { siteMetadata, viewport as viewportConfig } from "./utils/metadata";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { webAppSchema, faqSchema, organizationSchema } from "./structuredData";
@@ -32,18 +31,28 @@ const readexPro = Readex_Pro({
   weight: ["400", "500", "600", "700"],
 });
 
-const notoSC = Noto_Sans_SC({
-  subsets: ["latin"],
+// Noto fonts are bundled from @fontsource: Google's CSS API returns extensionless
+// font URLs for these two families, which crashes next/font/google at build time.
+const notoSC = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-cjk",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari", "latin"],
+const notoDevanagari = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-devanagari",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 const display = Fraunces({
