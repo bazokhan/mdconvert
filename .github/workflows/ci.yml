@@ -1,0 +1,31 @@
+name: CI
+
+# Minimal on purpose: install, lint, the jest suite and a production build. This repository is
+# public, so it runs on a GitHub-hosted runner at no cost - which is why it is the first of the
+# repos without a pipeline to get one.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --ci
+      - run: npm run build
+      - name: Runner and wall clock
+        if: always()
+        run: echo "job=${{ github.job }} runner=${{ runner.name }} (${{ runner.os }}) wall_clock=$(( $(date +%s) - ${{ steps.clock.outputs.start }} ))s"
