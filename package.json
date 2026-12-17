@@ -58,6 +58,9 @@
     "dompurify": "3.5.0",
     "source-map-js": "1.2.2",
     "ip-address": "10.3.1",
-    "picomatch": "4.0.4"
+    "picomatch": "4.0.4",
+    "next": {
+      "postcss": "8.5.18"
+    }
   }
 }
